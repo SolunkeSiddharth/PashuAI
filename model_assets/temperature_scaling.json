@@ -1,0 +1,45 @@
+{
+  "method": "single_scalar_temperature_scaling",
+  "temperature": 1.154497435542915,
+  "inference_formula": "softmax(pre_softmax_logits / temperature)",
+  "logit_source": "breed_probabilities Dense affine output before softmax",
+  "checkpoint": "/content/drive/MyDrive/Colab Notebooks/PashuAI/models/MobileNetV3Large_V2/stage2/checkpoints/stage2_best.keras",
+  "checkpoint_sha256": "87f907e0165589fdc93896d2fe974059fa037028901d63f036bac2f588922c64",
+  "class_names": [
+    "Gir",
+    "Sahiwal",
+    "Kankrej",
+    "Holstein_Friesian",
+    "Jersey"
+  ],
+  "validation_manifest": "/content/drive/MyDrive/Colab Notebooks/PashuAI/reports/expanded_v2/dataset_preparation_20261204T060743Z_361f4843/validation_manifest.csv",
+  "validation_manifest_sha256": "f160a17b55a0b14f0ccb7a5be01661d412bded792be84e9fcd9d6da6fcb2d755",
+  "validation_images": 237,
+  "objective": "unweighted mean negative log-likelihood",
+  "optimizer": "bounded scalar minimization over inverse temperature",
+  "temperature_bounds": [
+    0.05,
+    20.0
+  ],
+  "optimum_at_bound": false,
+  "ece_definition": "count-weighted absolute top-1 accuracy/confidence gap; 10 equal-width bins",
+  "brier_definition": "mean per-image sum of squared errors across all five classes",
+  "full_logit_rankings_preserved": true,
+  "classifier_top1_preserved": true,
+  "uncalibrated_metrics": {
+    "negative_log_likelihood": 0.42865326770502105,
+    "multiclass_brier": 0.22063641825766084,
+    "ece": 0.049781435129783676,
+    "accuracy": 0.8565400843881856,
+    "mean_top1_confidence": 0.8552243606887884
+  },
+  "calibrated_metrics": {
+    "negative_log_likelihood": 0.4241691238642877,
+    "multiclass_brier": 0.22170164976408785,
+    "ece": 0.03621022152338588,
+    "accuracy": 0.8565400843881856,
+    "mean_top1_confidence": 0.834050232724807
+  },
+  "limitation": "The same validation images were used for checkpoint selection and temperature fitting. These metrics describe the calibration fit and cannot establish independent performance.",
+  "probability_interpretation": "Supported breed classification only; no genetic ancestry estimate."
+}

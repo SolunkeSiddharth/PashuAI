@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#245b43" />
+    <title>PashuAI</title>
+
+    <link rel="stylesheet" href="./static/css/app.css" />
+    <script defer src="./static/vendor/chart.umd.js"></script>
+    <script defer src="./static/vendor/sha256.min.js"></script>
+    <script type="module" src="./static/js/app.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a href="#main" class="brand" aria-label="PashuAI">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#245b43" />
+            <g
+              fill="none"
+              stroke="#f5e8c7"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M11 9q-1 6 5 7m13-7q1 6-5 7M12 17q8-5 16 0l-3 11q-5 6-10 0Zm1 1-7-2q1 7 8 7m13-5 7-2q-1 7-8 7"
+              />
+              <path d="M17 26h6" />
+            </g>
+          </svg>Pashu<span>AI</span>
+        </a>
+
+        <label class="language">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18" />
+          </svg>
+          <select id="lang" aria-label="Language / भाषा">
+            <option value="en" lang="en">English</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="mr" lang="mr">मराठी</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="wrap" id="main">
+      <section class="hero">
+        <div>
+          <h1 data-t="title"></h1>
+          <p data-t="intro"></p>
+        </div>
+        <img src="./static/images/guides/pasture.svg" alt="" />
+      </section>
+
+      <section id="workspace">
+        <div class="row">
+          <h2 data-t="photos"></h2>
+          <span class="count" id="count" role="status"></span>
+        </div>
+
+        <p class="instruction" data-t="instruction"></p>
+
+        <details class="tips">
+          <summary data-t="tips"></summary>
+          <p data-t="tipText"></p>
+        </details>
+
+        <div id="cards"></div>
+
+        <div class="actions">
+          <button type="button" id="add" class="secondary">
+            <b aria-hidden="true">＋</b> <span data-t="add"></span>
+          </button>
+          <small id="limits"></small>
+        </div>
+
+        <div id="feedback" role="status"></div>
+
+        <div class="submit">
+          <span data-t="privacy"></span>
+          <button type="button" class="primary" id="identify" disabled></button>
+        </div>
+      </section>
+
+      <section id="results" hidden tabindex="-1"></section>
+    </main>
+  </body>
+</html>

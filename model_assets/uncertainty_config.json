@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "scope": "single_image",
+  "score": "maximum calibrated class probability",
+  "accept_if": "max(softmax(logits / temperature)) >= threshold",
+  "threshold": 0.5330211023135948,
+  "temperature": 1.154497435542915,
+  "class_names": [
+    "Gir",
+    "Sahiwal",
+    "Kankrej",
+    "Holstein_Friesian",
+    "Jersey"
+  ],
+  "checkpoint_sha256": "87f907e0165589fdc93896d2fe974059fa037028901d63f036bac2f588922c64",
+  "calibration_sha256": "aa2eed94fe82e69f95296b755314b2e6c4fed3cc053464bb433ed240a5dd641d",
+  "validation_manifest_sha256": "f160a17b55a0b14f0ccb7a5be01661d412bded792be84e9fcd9d6da6fcb2d755",
+  "validation_predictions_sha256": "d24e7636d7113df872cf8124be5c81b59d0fafc8fec791f624938aca8c1be638",
+  "selection_criterion": "Largest observed validation confidence threshold retaining at least 90% of known-breed validation images. Accept all ties at the threshold.",
+  "target_validation_coverage": 0.9,
+  "validation_images": 237,
+  "validation_retained": 214,
+  "validation_coverage": 0.9029535864978903,
+  "margin_definition": "largest minus second-largest calibrated probability",
+  "entropy_definition": "-sum(p * ln(p)) / ln(5)"
+}

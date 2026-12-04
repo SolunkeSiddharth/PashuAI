@@ -1,0 +1,22 @@
+{
+  "implementation": "PIL.ImageOps.exif_transpose \u2192 convert('RGB') \u2192 PIL.ImageOps.pad \u2192 float32",
+  "size": [
+    224,
+    224
+  ],
+  "resampling": "BILINEAR",
+  "padding_rgb": [
+    128,
+    128,
+    128
+  ],
+  "centering": [
+    0.5,
+    0.5
+  ],
+  "pixel_range": [
+    0,
+    255
+  ],
+  "external_normalization": false
+}
